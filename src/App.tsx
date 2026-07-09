@@ -1,7 +1,17 @@
-export  default function App() {
+import { Header } from "./components/Header"
+import { ServiceCard } from "./components/ServiceCard"
+import { NewOrderForm } from "./components/NewOrderForm"
+export default function App() {
   return (
-    <h1 className="text-3xl font-bold underline">
-      Hello world!
-    </h1>
+    <>
+      <Header />
+      <NewOrderForm />
+      <main className="">
+        <ServiceCard id={2} nomeCliente="nome" modeloAparelho="modelo" defeito="defeito" status="em andamento" />
+        <ServiceCard id={2} nomeCliente="nome" modeloAparelho="modelo" defeito="defeito" status="em andamento" />
+        <ServiceCard id={2} nomeCliente="nome" modeloAparelho="modelo" defeito="defeito" status="em andamento" />
+
+      </main>
+    </>
   )
 }
