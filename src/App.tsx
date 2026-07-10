@@ -28,13 +28,24 @@ export default function App() {
     setOrders(orders => orders
       ?.filter(order => order.data !== data))
   }
-  return (
-    <>
-      <Header isAddingNewOrder={isAddingNewOrder} setAdding={setAdding} />
-      {isAddingNewOrder && (<NewOrderForm adicionarOrder={adicionarOrder} />)}
-      <main className="">
-        {orders?.map(order => (<ServiceCard {...order} deleteOrder={() => deleteOrder(order.data)} />))}
-      </main>
-    </>
-  )
+  //Atualiza o status da ordem com dada data e grava a nova lista 
+  function updateStatus(data: Date, status: string) {
+    //Atualiza o status da ordem cuja data é igual a recebida mantendo as outras
+    const updatedOrders = orders?.map(order => 
+      order.data === data ? { ...order, status: status } : order);
+
+    setOrders(updatedOrders)
+  }
+
+
+return (
+  <>
+    <Header isAddingNewOrder={isAddingNewOrder} setAdding={setAdding} />
+    {isAddingNewOrder && (<NewOrderForm adicionarOrder={adicionarOrder} />)}
+    <main className="">
+      {orders?.map(order => (<ServiceCard {...order} deleteOrder={() => deleteOrder(order.data)}
+        updateStatus={(status) => updateStatus(order.data, status)} />))}
+    </main>
+  </>
+)
 }
