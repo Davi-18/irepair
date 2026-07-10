@@ -1,6 +1,12 @@
 import { useState } from "react";
-import type { Order } from "../types/Order";
 
+interface Order {
+    data: Date;
+    nomeCliente: string;
+    modeloAparelho: string;
+    defeito: string;
+    status: string;
+}
 interface FormProps {
     adicionarOrder: (order: Order) => void;
 }
@@ -10,7 +16,7 @@ export function NewOrderForm({adicionarOrder}: FormProps ){
     const [nomeCliente, setNomeCliente] = useState("");
     const [modeloAparelho, setModelo] = useState("");
     const [defeito, setDefeito] = useState("");
-    const [status, setStatus] = useState("Pendente");
+    const [status, setStatus] = useState("Aberto");
 
     //cria a ordem e adiciona usando a função herdada do app, impedindo que a pagina seja recarregada
     function handleAddNewOrder(e: React.ChangeEvent<HTMLFormElement>) {
@@ -28,7 +34,7 @@ export function NewOrderForm({adicionarOrder}: FormProps ){
         setNomeCliente("");
         setDefeito("");
         setModelo("");
-        setStatus("Pendente");
+        setStatus("Aberto");
 
     }
     return (
@@ -40,9 +46,9 @@ export function NewOrderForm({adicionarOrder}: FormProps ){
                     onChange={(e) => setNomeCliente(e.target.value)} />
 
                 <select name="status" onChange={(e)=>setStatus(e.target.value)}>
-                    <option value="Pendente">Pendente</option>
+                    <option value="Aberto">Aberto</option>
                     <option value="Em andamento">Em andamento</option>
-                    <option value="Concluida">Concluida</option>
+                    <option value="Finalizado">Finalizado</option>
                 </select>
             </header>
             <h3 className="text-base font-semibold">Modelo do Aparelho: </h3>
