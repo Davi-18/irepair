@@ -11,8 +11,8 @@ export function StatusTag({ status, updateStatus }: StatusTagProps) {
     const [localStatus,setLocalStatus] = useState(status);
 
     return (
-        <div className="ml-auto m-2 mr-10 relative">
-            <span onClick={() => setMenuOpen(!isMenuOpen)} className={`rounded-3xl  box-border px-4 border-4
+        <div className=" flex ml-auto relative">
+            <span onClick={() => setMenuOpen(!isMenuOpen)} className={`self-center rounded-3xl  box-border px-4 border-4
                 ${localStatus === "Aberto" && "text-lg bg-emerald-700 border-emerald-900"} 
                 ${localStatus === "Em andamento" && "text-base bg-amber-600 border-amber-900"}
                 ${localStatus === "Finalizado" && "text-lg bg-red-600 border-red-900"}`}>
