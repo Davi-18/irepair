@@ -1,75 +1,19 @@
-# React + TypeScript + Vite
+# iRepair dashboard de orden de serviço
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+O sistema busca permitir a criação e visualização de cards de serviço para uso de assistencias tecnicas. Desse modo o tecnico pode registrar o cliente, o modelo e o defeito, visualizando cada OS como um card, podendo separar as concluidas, abertas e as que estão em trabalho atualmente.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+O sistema possui interface simples, contando com um botão de adicionar +, que abre um forms estilo card para preencher com os dados da OS, sendo necessário preencher todos os campos, e podendo ou não alterar seu estado inicial (por padrão aberto). 
 
-## React Compiler
+Após adicionada a OS aparece como um card, mostrando sua informações além da data e hora de criação. Para atualizar seu estado basta clicar sobre ele que é aberto um menu para ser alterado, a ordem pode ser excluida pelo botão de X no canto inferior direito.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Além disso, no cabeçalho além do botão + temos o botão filtrar, que ao ser pressionado começa a mostrar somente os cards das tags com o estado especificado (por padrão aberto) para alterar o filtro basta clicar em cima do mesmo modo que o card da OS e para remover o filtro há um pequeno x ao lado da tag.
 
-## Expanding the ESLint configuration
+## Quesitos Técnicos
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+O projeto utiliza do vite com framework React para poder gerenciar o virtual dom e garantir uma pagina permorfatica e responsiva, para facilitar o desenvolvimento e gerar uma aplicação mais previsivel foi utilizado o typescript para desenvolvimento da logica.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Para fazer a estilização da pagina foi usada inteiramente o tailwind-css visando estilizar cada componente diretamente, o que torna o estilo mais limpo e evita por exemplo o acumulo de "codigo morto" no caso de componentes removidos no futuro.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+Por equanto o sistema opera somente no front-end armezenando os dados exclusivamente com os estados gerenciados pelo React, não possuindo ainda persistencia de memoria nem contato com APIs ou bancos de dados, o que ao longo do desenvolvimento sera incrementado.
