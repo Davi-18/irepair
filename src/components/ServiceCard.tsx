@@ -1,25 +1,58 @@
+import { useEffect, useState } from "react";
 import StatusTag from "./StatusTag";
-import type { ServiceOrder } from "../types";
+import type { ServiceOrder, Client, ServiceOrderStatus, CreateServiceOrderData } from "../types";
+import { getClientById } from "../Services/clientService";
+import { updateServiceOrderById } from "../Services/serviceOrderService";
 
 
-const ServiceCard = ({id,client_id,device,issue,status,created_at}:ServiceOrder) =>{
-    
-    return(
+const ServiceCard = ({ id, client_id, device, issue, status, created_at }: ServiceOrder) => {
+    const [client, setClient] = useState<Client>();
+    const [isLoading, setIsLoading] = useState(true);
+    const [error, setError] = useState<string | null>(null);
+
+    function handleUpdateStatus(newStatus:ServiceOrderStatus){
+        const updatedServiceOrder: CreateServiceOrderData ={
+            client_id,
+            device,
+            issue,
+            status:newStatus
+        }
+        updateServiceOrderById(id,updatedServiceOrder);
+    }
+    // recebe o cliente associado ao card, coloca id no array somente para evitar problemas com o lint
+    useEffect(() => {
+        async function fetchClient() {
+            try {
+                const client = await getClientById(id);
+                setClient(client);
+            } catch (e) {
+                setError("Não foi possivel carregar o cliente associado erro:"+e);
+            } finally {
+                setIsLoading(false)
+            }
+        }
+        fetchClient()
+    }, [id])
+    if (isLoading) return (<div className="bg-linear-to-br from-slate-800 to bg-slate-700"></div>)
+    if(error) return(<p className="text-red-500">{error}</p>)
+
+    return (
         <article className=" flex flex-col rounded-2xl m-4 px-3 py-2 pr-10 pb-5 gap-2 bg-slate-800">
             <header className=" flex align-middle pb-2 m-3 gap-3 border-b-2 border-gray-700">
-                {/* TODO get clientName */}
-                <h2 className="text-3xl "> {}</h2>
+                <h2 className="text-3xl "> {client?.name}</h2>
                 <p className="font-light text-lg ml-2 box-border p-0 ">{created_at}</p>
-                {/* TODO implementar update no service */}
-                <StatusTag status={status} updateStatus={() => { }}/>
+                {/* Coloca o staus tag dentro de uma div para alinha corretamente */}
+                <div className="ml-auto">
+                    <StatusTag status={status} setStatusCallback={handleUpdateStatus}/>
+                </div>
             </header>
             <h3 className="text-base font-semibold">Modelo do Aparelho: </h3>
             <p>{device} </p>
             <h3 className="text-base font-semibold">Descrição do Defeito: </h3>
             <p>{issue}</p>
-            {/* TODO implementar dele no service */}
-            <button onClick={()=>{}} className=" text-2xl ml-auto size-12 m-2 mr-6 rounded-md box-border p-2
-             border-gray-700 border-2 hover:border-red-700 hover:border-2">{"\u{2715}"}</button>
+            {/* TODO  implementar novo jeito de deletar tarefa*/}
+            {/* <button onClick={() => { }} className=" text-2xl ml-auto size-12 m-2 mr-6 rounded-md box-border p-2
+             border-gray-700 border-2 hover:border-red-700 hover:border-2">{"\u{2715}"}</button> */}
 
         </article>
     );

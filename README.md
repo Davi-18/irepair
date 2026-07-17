@@ -1,6 +1,6 @@
 # iRepair dashboard de orden de serviço
 
-O sistema busca permitir a criação e visualização de cards de serviço para uso de assistencias tecnicas. Desse modo o tecnico pode registrar o cliente, o modelo e o defeito, visualizando cada OS como um card, podendo separar as concluidas, abertas e as que estão em trabalho atualmente.
+O sistema busca permitir a criação e visualização de cards de serviço para uso de assistencias tecnicas. Desse modo o tecnico pode registrar o cliente, o modelo e o issue, visualizando cada OS como um card, podendo separar as concluidas, abertas e as que estão em trabalho atualmente.
 
 ## Features
 
