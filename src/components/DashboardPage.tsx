@@ -52,7 +52,7 @@ const DashboardPage = () => {
     }
     return (<>
 
-        <h2 className="self-center text-3xl">Ordens de Serviço</h2>
+        <h2 className="self-center text-3xl">Dashboard Ordens de Serviço</h2>
         {/* div contendo dados sobre o numero de OS */}
         <div className="grid grid-cols-3 gap-5 mx-10">
             {/* monta um pequno card para cada valor*/}

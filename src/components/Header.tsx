@@ -23,16 +23,6 @@ export function Header() {
                         : " border-sky-100 text-2xl "}`}
                     to="/service-orders">Ordens de Serviço</Link>
             </nav>
-            {/* essas funcionaliadaes serão movidas para as paginas enquanto isso o codigo permanece aqui para ser reaproveitado*/}
-
-            {/* {/* se não tiver filtro gera um botão filtrar que ao ser clicado ativa o filtro 
-              com o filtro gera um StatusTag com valor de filtro ao lado de uma opção para remover o filtro
-            
-        
-            {/* Muda conteudo e hover quando o formulario esta aberto, para poder usar o botão para fecha-lo 
-            <button className={` ml-8 mr-16 text-3xl rounded-md size-10 border-2 border-gray-700 
-            ${!isAddingNewOrder ? "hover:border-sky-100" : "hover:border-red-700"} `}
-                onClick={handleClickOnAdd}>{!isAddingNewOrder ? "+" : "\u{2715}"}</button> */}
         </header>
     );
 }

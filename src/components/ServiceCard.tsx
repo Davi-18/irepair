@@ -4,11 +4,20 @@ import type { ServiceOrder, Client, ServiceOrderStatus, CreateServiceOrderData }
 import { getClientById } from "../Services/clientService";
 import { updateServiceOrderById } from "../Services/serviceOrderService";
 
-
-const ServiceCard = ({ id, client_id, device, issue, status, created_at }: ServiceOrder) => {
+interface ServiceCardProps extends ServiceOrder{
+    isDeleteModeOn?:boolean;
+    handleDeleteOrder?:(id:number)=>void; 
+}
+const ServiceCard = ({ id, client_id, device, issue, status, created_at, isDeleteModeOn,handleDeleteOrder }: ServiceCardProps) => {
     const [client, setClient] = useState<Client>();
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
+
+    function handleDeleteButtonClick(){
+        if(handleDeleteOrder){
+            handleDeleteOrder(id);
+        } 
+    }
 
     function handleUpdateStatus(newStatus:ServiceOrderStatus){
         const updatedServiceOrder: CreateServiceOrderData ={
@@ -37,7 +46,7 @@ const ServiceCard = ({ id, client_id, device, issue, status, created_at }: Servi
     if(error) return(<p className="text-red-500">{error}</p>)
 
     return (
-        <article className=" flex flex-col rounded-2xl m-4 px-3 py-2 pr-10 pb-5 gap-2 bg-slate-800">
+        <article className= {`flex flex-col rounded-2xl m-4 px-3 py-2 pr-10 pb-5 gap-2 bg-slate-800 ${isDeleteModeOn && "border-2 border-red-700"}`}>
             <header className=" flex align-middle pb-2 m-3 gap-3 border-b-2 border-gray-700">
                 <h2 className="text-3xl "> {client?.name}</h2>
                 <p className="font-light text-lg ml-2 box-border p-0 ">{created_at}</p>
@@ -50,9 +59,10 @@ const ServiceCard = ({ id, client_id, device, issue, status, created_at }: Servi
             <p>{device} </p>
             <h3 className="text-base font-semibold">Descrição do Defeito: </h3>
             <p>{issue}</p>
-            {/* TODO  implementar novo jeito de deletar tarefa*/}
-            {/* <button onClick={() => { }} className=" text-2xl ml-auto size-12 m-2 mr-6 rounded-md box-border p-2
-             border-gray-700 border-2 hover:border-red-700 hover:border-2">{"\u{2715}"}</button> */}
+            
+            {/* ativa a opção de deletar */}
+            {isDeleteModeOn && (<button onClick={handleDeleteButtonClick} className=" text-2xl ml-auto size-12 m-2 mr-6 rounded-md box-border p-2
+             border-gray-700 border-2 hover:border-red-700 hover:border-2">{"\u{2715}"}</button>) }
 
         </article>
     );
