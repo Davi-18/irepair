@@ -8,5 +8,12 @@ export interface ServiceOrder {
     status: ServiceOrderStatus;
     created_at: string;
 }
+//declara explicitamente o create service data, pois a api usa camelCase para criação e snake_case para retornar
+export interface CreateServiceOrderData {
+    clientId: number;
+    device: string;
+    issue: string;
+    status: ServiceOrderStatus;
 
-export type CreateServiceOrderData = Omit<ServiceOrder, "id" | "created_at">;
+}
+

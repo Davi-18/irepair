@@ -9,17 +9,22 @@ const ServiceOrdersPage = () => {
     const [serviceOrdersList, setOrders] = useState<ServiceOrder[]>();
     const [isAddingNewOrder, setIsAddingNewOrder] = useState(false);
     //estado que gerencia se esta ativado modo de deleção de ordens
-    const [isDeleteModeOn,setDeleteMode] =useState(false);
+    const [isDeleteModeOn, setDeleteMode] = useState(false);
     //estado de reload, para quando remover ou adicionar recarregar o novo estado na tela, o valor não tem real importancia
-    const [reload,setReload] = useState(false);
+    const [reload, setReload] = useState(false);
     //states para gerenciar erro 
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
 
-    async function handleDeleteOrder(id:number){
-        await deleteServiceOrder(id);
-        setDeleteMode(false);
-        setReload(!reload);
+    async function handleDeleteOrder(id: number) {
+        try {
+            await deleteServiceOrder(id);
+        } catch (e) {
+            alert("Exclusão da Ordem Falhou!:" + e)
+        } finally {
+            setDeleteMode(false);
+            setReload(!reload);
+        }
     }
 
     useEffect(() => {
@@ -29,7 +34,7 @@ const ServiceOrdersPage = () => {
                 setOrders(serviceOrdersList);
             }
             catch (e) {
-                setError("Erro ao buscar as ordens:" + e);
+                setError("Erro ao buscar as ordens:\n" + e);
             } finally {
                 setIsLoading(false);
             }
@@ -55,13 +60,13 @@ const ServiceOrdersPage = () => {
                 ${!isAddingNewOrder ? "hover:border-sky-100" : "hover:border-red-700"} `}
                 onClick={() => setIsAddingNewOrder(!isAddingNewOrder)}
             >{!isAddingNewOrder ? "+" : "\u{2715}"}</button>
-            <button onClick={()=>setDeleteMode(!isDeleteModeOn)} className=" text-xl size-12 m-2 mr-6 rounded-lg box-border items-center
+            <button onClick={() => setDeleteMode(!isDeleteModeOn)} className=" text-xl size-12 m-2 mr-6 rounded-lg box-border items-center
                  border-gray-700 border-2 hover:border-red-700 hover:border-2"
-            >{!isDeleteModeOn ?"🗑️":"\u{2715}"}</button>
+            >{!isDeleteModeOn ? "🗑️" : "\u{2715}"}</button>
         </div>
 
         <div>
-            {isAddingNewOrder && <NewOrderForm reloadPage={()=>setReload(!reload)}/>}
+            {isAddingNewOrder && <NewOrderForm setIsAdding={setIsAddingNewOrder} reloadPage={() => setReload(!reload)} />}
             {serviceOrdersList?.map((order) => (
                 <ServiceCard
                     key={order.id}

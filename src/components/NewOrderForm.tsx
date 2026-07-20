@@ -4,10 +4,11 @@ import type { ServiceOrderStatus, CreateServiceOrderData, Client } from "../type
 import { createServiceOrder } from "../Services/serviceOrderService";
 import { getAllClients } from "../Services/clientService";
 
-interface NewOrderFormProps{
-    reloadPage:()=>void;
+interface NewOrderFormProps {
+    reloadPage: () => void;
+    setIsAdding: (b: boolean) => void;
 }
-const NewOrderForm = ({reloadPage}:NewOrderFormProps) => {
+const NewOrderForm = ({ reloadPage, setIsAdding }: NewOrderFormProps) => {
     //cria userStates para cada propriedade para serem lidos nos inputs
     const [client_id, setClientId] = useState(-1);
     const [device, setDevice] = useState("");
@@ -24,18 +25,20 @@ const NewOrderForm = ({reloadPage}:NewOrderFormProps) => {
         e.preventDefault();
         //cria ordem com os dados colhidos no input
         const newServiceOrderData: CreateServiceOrderData = {
-            client_id,
+            clientId:client_id,
             device,
             issue,
             status
         }
-        await createServiceOrder(newServiceOrderData);
-        reloadPage();
-        //limpa os inputs:
-        setClientId(-1);
-        setIssue("");
-        setDevice("");
-        setStatus("open");
+        try {
+            await createServiceOrder(newServiceOrderData);
+        }
+        catch (e) {
+            alert("Erro ao criar nova OS:" + e)
+        } finally {
+            setIsAdding(false);
+            reloadPage();
+        }
     }
 
     useEffect(() => {
@@ -44,7 +47,7 @@ const NewOrderForm = ({reloadPage}:NewOrderFormProps) => {
                 const clients = await getAllClients();
                 setClientsList(clients);
             } catch (e) {
-                setError("Erro ao carregar os clientes disponiveis:" + e)
+                setError("Erro ao carregar os clientes disponiveis:\n" + e)
             } finally {
                 setIsLoading(false);
             }
@@ -66,23 +69,23 @@ const NewOrderForm = ({reloadPage}:NewOrderFormProps) => {
         <form onSubmit={handleAddNewOrder} className=" flex flex-col rounded-2xl m-4 px-3 py-2 pb-5 gap-2 bg-slate-800">
             <header className=" flex align-middle pb-2 m-3 justify-between border-b-2 border-gray-700">
 
-                <select required 
-                className="rounded-xl min-w-xs border-2 border-gray-700 focus:border-sky-100" 
-                name="Clientes"  onChange={(e) => setClientId(Number(e.target.value))}>
-                    <option disabled selected>Selecione o Cliente</option>
+                <select required value={client_id.toString()}
+                    className="box-border p-2 text-2xl rounded-xl min-w-xs border-2 border-gray-700 focus:border-sky-100"
+                    name="Clientes" onChange={(e) => setClientId(Number(e.target.value))}>
+                    <option disabled value="-1">Selecione o Cliente</option>
                     {clientsList?.map(client => (
                         <option value={client.id}>{client.name}</option>
-                        ))}
+                    ))}
                 </select>
 
                 <StatusTag status="open" setStatusCallback={setStatus} />
             </header>
             <h3 className="text-base font-semibold">Modelo do Aparelho: </h3>
-            <input required type="text" className="rounded-lg outline-0 border-gray-600 border-3 "
+            <input required type="text" className="rounded-2xl box-border p-2 outline-0 border-gray-600 border-3 "
                 placeholder="Digite o modelo" value={device} onChange={(e) => setDevice(e.target.value)} />
 
             <h3 className="text-base font-semibold">Descrição do Defeito: </h3>
-            <input required type="text" className="rounded-lg outline-0 border-gray-600 border-3 "
+            <input required type="text" className="rounded-2xl box-border p-2 outline-0 border-gray-600 border-3 "
                 placeholder="Digite o defeito" value={issue} onChange={(e) => setIssue(e.target.value)} />
 
             <button type="submit" className=" text-lg ml-auto m-2 mr-6 rounded-md box-border p-2 border-gray-700 border-2 hover:border-sky-100 hover:border-2">Adicionar</button>
