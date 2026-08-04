@@ -19,7 +19,7 @@ const ServiceCard = ({ id, client_id, device, issue, status, created_at, isDelet
         }
     }
 
-    function handleUpdateStatus(newStatus: ServiceOrderStatus) {
+    async function handleUpdateStatus(newStatus: ServiceOrderStatus) {
         if (client) {
             const updatedServiceOrder: CreateServiceOrderData = {
                 clientId: client_id,
@@ -29,7 +29,7 @@ const ServiceCard = ({ id, client_id, device, issue, status, created_at, isDelet
             }
             try {
                 console.log(updatedServiceOrder);
-                updateServiceOrderById(id, updatedServiceOrder);
+                await updateServiceOrderById(id, updatedServiceOrder);
             } catch (e) {
                 alert("Erro ao atualizar status!\n" + e);
             }

@@ -6,7 +6,7 @@ import type { ServiceOrderStatus, ServiceOrder } from "../types";
 
 const DashboardPage = () => {
     //cria state para lista de tarefas
-    const [serviceOrdersList, setOrders] = useState<ServiceOrder[]>();
+    const [serviceOrdersList, setOrders] = useState<ServiceOrder[]>([]);
     //filtro de status para o card
     const [filter, setFilter] = useState<ServiceOrderStatus | null>(null)
     //states para gerenciar erro 
@@ -16,7 +16,7 @@ const DashboardPage = () => {
     function countOrdersPerStatus(status: ServiceOrderStatus) {
         let num = 0;
         if (serviceOrdersList) {
-            for (let i = 0; i < serviceOrdersList?.length; i++){
+            for (let i = 0; i < serviceOrdersList.length; i++){
                 if(serviceOrdersList[i].status===status){
                     num++;
                 }
@@ -92,13 +92,13 @@ const DashboardPage = () => {
         }
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {/* Caso o filtro seja nulo usa o map para mostars os cards normalmente, do contrario, filtra a lista antes */}
-            {!filter ? serviceOrdersList?.map((order) => (
+            {!filter ? serviceOrdersList.map((order) => (
                 <ServiceCard
                     key={order.id}
                     {...order}
                 />
             )) :
-                serviceOrdersList?.filter(order => order.status === filter).map((order) => (
+                serviceOrdersList.filter(order => order.status === filter).map((order) => (
                     <ServiceCard
                         key={order.id}
                         {...order}

@@ -1,6 +1,6 @@
 import { Link, useLocation } from "react-router";
 
-export function Header() {
+const Header =()=> {
     //pega a route atual para poder mudar o estilo do botão referente a pagina atual
     const location = useLocation();
     return (
@@ -26,3 +26,4 @@ export function Header() {
         </header>
     );
 }
+export default Header;

@@ -7,7 +7,7 @@ import { deleteServiceOrder, getAllServiceOrders } from "../Services/serviceOrde
 
 
 const ClientsPage = () => {
-    const [clientsList, setClientsList] = useState<Client[]>();
+const [clientsList, setClientsList] = useState<Client[]>([]);
     const [isAddingNewClient, setIsAddingNewClient] = useState(false);
     //estado que gerencia se esta ativado modo de deleção de clientes
     const [isDeleteModeOn, setDeleteMode] = useState(false);
@@ -80,7 +80,7 @@ const ClientsPage = () => {
             {isAddingNewClient &&
                 <NewClientForm setIsAdding={setIsAddingNewClient} reloadPage={() => setReload(!reload)} />}
 
-            {clientsList?.map((client) => (
+            {clientsList.map((client) => (
                 <ClientCard
                     key={client.id}
                     {...client}

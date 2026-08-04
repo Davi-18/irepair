@@ -6,7 +6,7 @@ import type { ServiceOrder } from "../types";
 import { useEffect, useState } from "react";
 
 const ServiceOrdersPage = () => {
-    const [serviceOrdersList, setOrders] = useState<ServiceOrder[]>();
+    const [serviceOrdersList, setOrders] = useState<ServiceOrder[]>([]);
     const [isAddingNewOrder, setIsAddingNewOrder] = useState(false);
     //estado que gerencia se esta ativado modo de deleção de ordens
     const [isDeleteModeOn, setDeleteMode] = useState(false);
@@ -67,7 +67,7 @@ const ServiceOrdersPage = () => {
 
         <div>
             {isAddingNewOrder && <NewOrderForm setIsAdding={setIsAddingNewOrder} reloadPage={() => setReload(!reload)} />}
-            {serviceOrdersList?.map((order) => (
+            {serviceOrdersList.map((order) => (
                 <ServiceCard
                     key={order.id}
                     {...order}

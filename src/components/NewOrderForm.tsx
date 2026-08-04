@@ -18,7 +18,7 @@ const NewOrderForm = ({ reloadPage, setIsAdding }: NewOrderFormProps) => {
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
 
-    const [clientsList, setClientsList] = useState<Client[]>();
+    const [clientsList, setClientsList] = useState<Client[]>([]);
 
     //cria a ordem e adiciona usando a função herdada do app, impedindo que a pagina seja recarregada
     async function handleAddNewOrder(e: React.ChangeEvent<HTMLFormElement>) {
@@ -73,8 +73,8 @@ const NewOrderForm = ({ reloadPage, setIsAdding }: NewOrderFormProps) => {
                     className="box-border p-2 text-2xl rounded-xl min-w-xs border-2 border-gray-700 focus:border-sky-100"
                     name="Clientes" onChange={(e) => setClientId(Number(e.target.value))}>
                     <option disabled value="-1">Selecione o Cliente</option>
-                    {clientsList?.map(client => (
-                        <option value={client.id}>{client.name}</option>
+                    {clientsList.map(client => (
+                        <option key={client.id} value={client.id}>{client.name}</option>
                     ))}
                 </select>
 
