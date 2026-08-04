@@ -3,4 +3,6 @@
 
 body {
   font-family: "Montserrat", sans-serif;
+  background-color: oklch(20.8% 0.042 265.755);
+  color: oklch(95.1% 0.026 236.824);
 }

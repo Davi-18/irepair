@@ -1,75 +1,19 @@
-# React + TypeScript + Vite
+# iRepair dashboard de orden de serviço
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+O sistema busca permitir a criação e visualização de cards de serviço para uso de assistencias tecnicas. Desse modo o tecnico pode registrar o cliente, o modelo e o issue, visualizando cada OS como um card, podendo separar as concluidas, abertas e as que estão em trabalho atualmente. É adicionado clientes associados a cada OS contendo informações de contato e são mostradas em um dashboard. 
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+O sistema possui interface simples, contando 3 paginas, Dashboard, que mostra o numero de ordens de serviço por status e cada OS permitindo filtragem; Clientes, que permite a adição, exclusão e visualização de clientes com suas informaçãoe de contato e Ordens de serviço, que permite a criação e deleção das OS existentes.
 
-## React Compiler
+Cada ordem é associada a um cliente, sendo este selecionado entre os clientes cadastrados no momento do preenchimento do formulario.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Quesitos Técnicos
 
-## Expanding the ESLint configuration
+O projeto utiliza do vite com framework React para poder gerenciar o virtual dom e garantir uma pagina permorfatica e responsiva, para facilitar o desenvolvimento e gerar uma aplicação mais previsivel foi utilizado o typescript para desenvolvimento da logica.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Para fazer a estilização da pagina foi usada inteiramente o tailwind-css visando estilizar cada componente diretamente, o que torna o estilo mais limpo e evita por exemplo o acumulo de "codigo morto" no caso de componentes removidos no futuro.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+As paginas são gerenciadas pelo react router, mantendo a pagina sem atualizar renderizando os dados necessários e mantendo um layout padrão, melhorando o desenvolvimento e a performance.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+O sistema opera no front end fazendo chamadas a api disponibilizada para o trainee, usando verificação com o token, utiliza-se os metodos http para receber e enviar dados por meio da api REST, que armazena os dados, permitindo persitência.
