@@ -5,6 +5,10 @@ dist/
 .env.local
 .env.*.local
 
+# Prisma
+generated/
+/generated/prisma
+
 # IDEs
 .vscode/
 .idea/
