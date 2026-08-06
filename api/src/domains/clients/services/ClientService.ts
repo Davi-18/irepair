@@ -1,4 +1,4 @@
-import type { Client,CreateClientData } from "../models/Client";
+import type { Client, CreateClientData } from "../models/Client";
 import { prisma } from "../../../config/prismaClient";
 import type { PrismaClient } from "../../../../generated/prisma/client.js";
 import { PrismaClientKnownRequestError } from "@prisma/client/runtime/client";
@@ -11,16 +11,11 @@ class ClientService {
         this.prisma = prisma;
     }
 
-    async create({ name, email, phone }: CreateClientData) {
+    async create(clientData: CreateClientData) {
         //Verifica se todas as propriedades foram recebidas
-        if (name && email && phone) {
-            const newClientData: CreateClientData = {
-                name,
-                email,
-                phone,
-            };
+        if (Object.values(clientData).every((value) => value !== undefined)) {
             const createdClient = await this.prisma.client.create({
-                data: newClientData,
+                data: clientData,
             });
 
             return createdClient;
@@ -71,7 +66,7 @@ class ClientService {
         try {
             const updatedClient = await this.prisma.client.update({
                 where: { id },
-                data: clientData
+                data: clientData,
             });
             return updatedClient;
         } catch (e) {

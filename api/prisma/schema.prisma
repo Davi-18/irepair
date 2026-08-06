@@ -15,7 +15,7 @@ datasource db {
 enum OrderStatus {
   open
   inProgress
-  closed
+  done
 }
 
 model ServiceOrder{
@@ -23,6 +23,7 @@ model ServiceOrder{
   device String
   issue String
   status OrderStatus
+  createdAt DateTime @default(now())
 
   clientId Int
   client Client @relation(fields: [clientId], references: [id])
