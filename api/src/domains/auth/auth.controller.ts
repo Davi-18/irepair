@@ -49,4 +49,8 @@ export class AuthController {
             .status(200)
             .json({ message: "Logout realizado com sucesso" });
     };
+
+    me = async (req: Request, res: Response) => {
+        return res.status(200).json({ usuario: req.user });
+    };
 }
