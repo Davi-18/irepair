@@ -1,7 +1,7 @@
 import { ServiceOrderService } from "../services/ServiceOrderService.js";
 import type { CreateServiceOrderData } from "../models/ServiceOrder.js";
 import type { Request, Response } from "express";
-import { httpError } from "../../../errors/httpError.js";
+import { httpError } from "../../../utils/httpError.js";
 
 class ServiceOrderController {
     serviceOrderService: ServiceOrderService;

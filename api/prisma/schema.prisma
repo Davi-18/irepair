@@ -37,6 +37,10 @@ model Client{
   createdAt DateTime @default(now())
 
   orders ServiceOrder[]
+}
 
-
+model User{
+  id Int @id @default(autoincrement())
+  email String @unique
+  passwordHash String
 }

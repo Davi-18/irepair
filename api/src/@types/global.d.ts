@@ -1,4 +1,4 @@
-import type { User } from "../../generated/client"; // ajuste para o seu path
+import { User } from "../../generated/prisma/client";
 
 declare global {
     namespace NodeJS {
@@ -6,7 +6,7 @@ declare global {
             PORT: string;
             DATABASE_URL: string;
             JWT_SECRET: string;
-            JWT_EXPIRES_IN: string;
+            JWT_EXPIRES_IN: number | ms.StringValue;
             NODE_ENV: "development" | "production" | "test";
         }
     }

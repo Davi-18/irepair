@@ -6,7 +6,7 @@ import type {
 import { prisma } from "../../../config/prismaClient.js";
 import type { PrismaClient } from "../../../../generated/prisma/client.js";
 import { PrismaClientKnownRequestError } from "@prisma/client/runtime/client";
-import { httpError } from "../../../errors/httpError.js";
+import { httpError } from "../../../utils/httpError.js";
 
 class ServiceOrderService {
     prisma: PrismaClient;

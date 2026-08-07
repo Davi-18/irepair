@@ -1,7 +1,7 @@
 import { ClientService } from "../services/ClientService.js";
 import type { CreateClientData } from "../models/Client.js";
 import type { Request, Response } from "express";
-import { httpError } from "../../../errors/httpError.js";
+import { httpError } from "../../../utils/httpError.js";
 
 class ClientController {
     clientService: ClientService;

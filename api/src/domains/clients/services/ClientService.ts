@@ -2,7 +2,7 @@ import type { Client, CreateClientData } from "../models/Client";
 import { prisma } from "../../../config/prismaClient";
 import type { PrismaClient } from "../../../../generated/prisma/client.js";
 import { PrismaClientKnownRequestError } from "@prisma/client/runtime/client";
-import { httpError } from "../../../errors/httpError.js";
+import { httpError } from "../../../utils/httpError.js";
 
 class ClientService {
     prisma: PrismaClient;
