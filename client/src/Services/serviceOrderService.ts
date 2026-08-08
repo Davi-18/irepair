@@ -18,6 +18,6 @@ export async function deleteServiceOrder(id: number): Promise<void> {
 }
 
 export async function updateServiceOrderById(id: number,data:CreateServiceOrderData): Promise<ServiceOrder> {
-    const response = await api.put(`/service-orders/${id}`,data);
+    const response = await api.put<ServiceOrder>(`/service-orders/${id}`,data);
     return response.data;
 }

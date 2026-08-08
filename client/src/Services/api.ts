@@ -1,10 +1,21 @@
 import axios from "axios";
 
 export const api = axios.create({
-    baseURL: "https://trainee.fidelis.workers.dev/api",
-    withCredentials: false,
+    baseURL: import.meta.env.VITE_API_URL,
+    withCredentials: true, //envia o cookie httpOnly
     headers: {
-        Authorization: "Bearer de07f083-6dd7-4b0c-905d-f57d90896108",
         "Content-Type": "application/json",
     },
 });
+
+//Redireciona para /login sempre que a API retornar 401
+api.interceptors.response.use(
+    (response) => response,
+    (error) => {
+        
+        if (error.response?.status === 401) {
+            window.dispatchEvent(new Event("unauthorized"));
+        }
+        return Promise.reject(error);
+    },
+);

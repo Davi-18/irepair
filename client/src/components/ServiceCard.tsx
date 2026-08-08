@@ -8,7 +8,7 @@ interface ServiceCardProps extends ServiceOrder {
     isDeleteModeOn?: boolean;
     handleDeleteOrder?: (id: number) => void;
 }
-const ServiceCard = ({ id, client_id, device, issue, status, created_at, isDeleteModeOn, handleDeleteOrder }: ServiceCardProps) => {
+const ServiceCard = ({ id, clientId, device, issue, status, createdAt, isDeleteModeOn, handleDeleteOrder }: ServiceCardProps) => {
     const [client, setClient] = useState<Client>();
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
@@ -22,7 +22,7 @@ const ServiceCard = ({ id, client_id, device, issue, status, created_at, isDelet
     async function handleUpdateStatus(newStatus: ServiceOrderStatus) {
         if (client) {
             const updatedServiceOrder: CreateServiceOrderData = {
-                clientId: client_id,
+                clientId: clientId,
                 device,
                 issue,
                 status: newStatus
@@ -39,7 +39,7 @@ const ServiceCard = ({ id, client_id, device, issue, status, created_at, isDelet
     useEffect(() => {
         async function fetchClient() {
             try {
-                const client = await getClientById(client_id);
+                const client = await getClientById(clientId);
                 setClient(client);
             } catch (e) {
                 setError("Não foi possivel carregar o cliente associado erro:" + e);
@@ -48,7 +48,7 @@ const ServiceCard = ({ id, client_id, device, issue, status, created_at, isDelet
             }
         }
         fetchClient()
-    }, [client_id])
+    }, [clientId])
     if (isLoading) {
         return (<div className="flex items-center justify-center  rounded-2xl bg-linear-to-br from-slate-800 min-h-50 bg-slate-700">
             <p className="text-2xl text-gray-600 ">Carregando...</p>
@@ -62,7 +62,7 @@ const ServiceCard = ({ id, client_id, device, issue, status, created_at, isDelet
         <article className={`flex flex-col rounded-2xl m-4 px-3 py-2 pr-10 pb-5 gap-2 bg-slate-800 ${isDeleteModeOn && "border-2 border-red-700"}`}>
             <header className=" flex align-middle pb-2 m-3 gap-3 border-b-2 border-gray-700">
                 <h2 className="text-3xl "> {client?.name}</h2>
-                <p className="font-light text-lg ml-2 box-border p-0 ">{created_at}</p>
+                <p className="font-light text-lg ml-2 box-border p-0 ">{createdAt}</p>
                 {/* Coloca o staus tag dentro de uma div para alinha corretamente */}
                 <div className="ml-auto">
                     <StatusTag status={status} setStatusCallback={handleUpdateStatus} />

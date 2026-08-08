@@ -68,7 +68,7 @@ const DashboardPage = () => {
             </div>
             <div className="flex flex-col items-center py-4 bg-slate-800 rounded-2xl">
                 <p className=" text-lg">Em Andamento</p>
-                <p className="text-2xl">{countOrdersPerStatus("in_progress")}</p>
+                <p className="text-2xl">{countOrdersPerStatus("inProgress")}</p>
             </div>
             <div className="flex flex-col items-center py-4 bg-slate-800 rounded-2xl">
                 <p className=" text-lg">Finalizada</p>

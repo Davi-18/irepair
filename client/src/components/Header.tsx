@@ -1,8 +1,11 @@
 import { Link, useLocation } from "react-router";
+import { useAuth } from "../contexts/AuthContext";
 
 const Header =()=> {
     //pega a route atual para poder mudar o estilo do botão referente a pagina atual
     const location = useLocation();
+    //pega o estado de autenticação
+    const {isAuthenticated,logout} = useAuth();
     return (
         <header className="bg-slate-950 flex px-10 py-4 border-b-2 border-gray-700">
             <h1 className="text-5xl justify-self-start">iRepair</h1>
@@ -23,6 +26,11 @@ const Header =()=> {
                         : " border-sky-100 text-2xl "}`}
                     to="/service-orders">Ordens de Serviço</Link>
             </nav>
+            {/* botão de logout se torna invísivel na tela de login */}
+            <button onClick={logout} disabled={!isAuthenticated} className={` text-xl min-w-20 mr-2 rounded-lg box-border items-center
+            border-gray-700 ${isAuthenticated ? "text-red-700 border-2 hover:border-2" :"text-slate-950"} hover:border-red-700 `}
+                >Sair</button>
+            
         </header>
     );
 }

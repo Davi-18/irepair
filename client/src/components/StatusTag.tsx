@@ -16,10 +16,10 @@ const StatusTag=({ status, setStatusCallback }: StatusTagProps) =>{
         <div className=" flex ml-2 relative">
             <span onClick={() => setMenuOpen(!isMenuOpen)} className={`self-center rounded-3xl  box-border px-4 border-4
                 ${localStatus === "open" && "text-lg bg-emerald-700 border-emerald-900"} 
-                ${localStatus === "in_progress" && "text-base bg-amber-600 border-amber-900"}
+                ${localStatus === "inProgress" && "text-base bg-amber-600 border-amber-900"}
                 ${localStatus === "done" && "text-lg bg-red-600 border-red-900"}`}>
                 {localStatus === "open" && "Aberto"}
-                {localStatus === "in_progress" && "Em Andamento"}
+                {localStatus === "inProgress" && "Em Andamento"}
                 {localStatus === "done"&& "Finalizado"}
             </span>
 
@@ -33,8 +33,8 @@ const StatusTag=({ status, setStatusCallback }: StatusTagProps) =>{
                         text-lg bg-emerald-700 border-emerald-900">Aberto</span>
 
                     <span onClick={() => {
-                        setStatusCallback("in_progress");
-                        setLocalStatus("in_progress")
+                        setStatusCallback("inProgress");
+                        setLocalStatus("inProgress")
                         setMenuOpen(false)
                     }} className="m-2 rounded-3xl text-center box-border px-4 border-4 
                         text-base bg-amber-600 border-amber-900">Em andamento</span>

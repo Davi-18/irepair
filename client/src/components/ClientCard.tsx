@@ -4,13 +4,13 @@ interface ClientCardProps extends Client{
     isDeleteModeOn: boolean;
     handleDeleteClient:(id:number)=>void;
 }
-const ClientCard=({id,name,phone,email,created_at,isDeleteModeOn,handleDeleteClient}:ClientCardProps)=>{
+const ClientCard=({id,name,phone,email,createdAt,isDeleteModeOn,handleDeleteClient}:ClientCardProps)=>{
     
     return (
         <article className={`flex flex-col rounded-2xl m-4 px-3 py-2 pr-10 pb-5 gap-2 bg-slate-800 ${isDeleteModeOn && "border-2 border-red-700"}`}>
             <header className=" flex align-middle pb-2 m-3 gap-3 border-b-2 border-gray-700">
                 <h2 className="text-3xl "> {name}</h2>
-                <p className="font-light text-lg ml-2 box-border p-0 ">{created_at}</p>
+                <p className="font-light text-lg ml-2 box-border p-0 ">{createdAt}</p>
                 
             </header>
             <h3 className="text-base font-semibold">Numero: </h3>

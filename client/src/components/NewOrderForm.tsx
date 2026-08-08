@@ -10,7 +10,7 @@ interface NewOrderFormProps {
 }
 const NewOrderForm = ({ reloadPage, setIsAdding }: NewOrderFormProps) => {
     //cria userStates para cada propriedade para serem lidos nos inputs
-    const [client_id, setClientId] = useState(-1);
+    const [clientId, setClientId] = useState(-1);
     const [device, setDevice] = useState("");
     const [issue, setIssue] = useState("");
     const [status, setStatus] = useState<ServiceOrderStatus>("open");
@@ -25,7 +25,7 @@ const NewOrderForm = ({ reloadPage, setIsAdding }: NewOrderFormProps) => {
         e.preventDefault();
         //cria ordem com os dados colhidos no input
         const newServiceOrderData: CreateServiceOrderData = {
-            clientId:client_id,
+            clientId:clientId,
             device,
             issue,
             status
@@ -69,7 +69,7 @@ const NewOrderForm = ({ reloadPage, setIsAdding }: NewOrderFormProps) => {
         <form onSubmit={handleAddNewOrder} className=" flex flex-col rounded-2xl m-4 px-3 py-2 pb-5 gap-2 bg-slate-800">
             <header className=" flex align-middle pb-2 m-3 justify-between border-b-2 border-gray-700">
 
-                <select required value={client_id.toString()}
+                <select required value={clientId.toString()}
                     className="box-border p-2 text-2xl rounded-xl min-w-xs border-2 border-gray-700 focus:border-sky-100"
                     name="Clientes" onChange={(e) => setClientId(Number(e.target.value))}>
                     <option disabled value="-1">Selecione o Cliente</option>

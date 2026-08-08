@@ -22,7 +22,7 @@ const [clientsList, setClientsList] = useState<Client[]>([]);
             const idsOfOrdersAssocieted: number[]=[];
             const ordersList =await getAllServiceOrders();
             for(let i=0;i<ordersList.length;i++){
-                if(ordersList[i].client_id===id)
+                if(ordersList[i].clientId===id)
                     idsOfOrdersAssocieted.push(ordersList[i].id);
             }
             for(let i=0; i<idsOfOrdersAssocieted.length;i++){
