@@ -24,7 +24,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const [user, setUser] = useState<User | null>(null)
     const [isLoading, setIsLoading] = useState(true)
 
-    // Recupera sessão existente ao recarregar a página e adiciona um listener que recebe o evento de unauthorized da api
+    // Recupera sessão existente ao recarregar a página    
     useEffect(() => {
         async function loadSession() {
             try {
@@ -36,17 +36,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
                 setIsLoading(false);
             }
         }
-        const handleUnauthorized = () => {
-            setUser(null);
-        };
-        window.addEventListener("unauthorized", handleUnauthorized);
 
         loadSession();
-
-        //no desmonte do componente remove o listener para evitar problemas
-        return () => {
-            window.removeEventListener("unauthorized", handleUnauthorized);
-        };
     }, []);
 
     async function login(email: string, password: string) {

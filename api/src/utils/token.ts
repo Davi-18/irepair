@@ -1,4 +1,5 @@
 import jwt from "jsonwebtoken";
+import type {StringValue} from "ms"
 
 interface TokenPayload {
     id: number;
@@ -7,9 +8,9 @@ interface TokenPayload {
     exp?: number;
 }
 
-export function generateToken(payload: TokenPayload): string {
+export function generateToken(payload: TokenPayload,expiresIn:StringValue): string {
     return jwt.sign(payload, process.env.JWT_SECRET, {
-        expiresIn: process.env.JWT_EXPIRES_IN , // ex: '1h', '7d', '15m'
+        expiresIn, // ex: '1h', '7d', '15m'
     });
 }
 

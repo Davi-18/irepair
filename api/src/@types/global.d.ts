@@ -6,7 +6,8 @@ declare global {
             PORT: string;
             DATABASE_URL: string;
             JWT_SECRET: string;
-            JWT_EXPIRES_IN: number | ms.StringValue;
+            JWT_ACCESS_EXPIRES_IN: ms.StringValue;
+            JWT_REFRESH_EXPIRES_IN: ms.StringValue;
             NODE_ENV: "development" | "production" | "test";
         }
     }

@@ -1,7 +1,7 @@
 // src/domains/auth/auth.service.ts
 import bcrypt from "bcrypt";
 import { prisma } from "../../config/prismaClient";
-import { generateToken } from "../../utils/token";
+import { generateToken, verifyToken } from "../../utils/token";
 import { httpError } from "../../utils/httpError"; // classe de erro customizada
 
 const SALT_ROUNDS = 10;
@@ -40,8 +40,37 @@ export class AuthService {
         if (!isPasswordCorrect) {
             throw new httpError("Credenciais inválidas", 401);
         }
-        const token = generateToken({ id: user.id, email: user.email });
+        const token = generateToken(
+            { id: user.id, email: user.email },
+            process.env.JWT_ACCESS_EXPIRES_IN,
+        );
+        const refreshToken = generateToken(
+            { id: user.id, email: user.email },
+            process.env.JWT_REFRESH_EXPIRES_IN,
+        );
 
-        return { token, user: { id: user.id, email: user.email } };
+        return {
+            token,
+            refreshToken,
+            user: { id: user.id, email: user.email },
+        };
+    }
+    async refresh(refreshToken: string) {
+        if (!refreshToken) {
+            throw new httpError("TOken expirado ou inválido!", 401);
+        }
+        try {
+            const payload = verifyToken(refreshToken);
+            const user = { id: payload.id, email: payload.email };
+
+            const newToken = generateToken(
+                user,
+                process.env.JWT_ACCESS_EXPIRES_IN,
+            );
+
+            return { newToken, user };
+        } catch {
+            throw new httpError("TOken expirado ou inválido!", 401);
+        }
     }
 }

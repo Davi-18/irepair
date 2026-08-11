@@ -8,14 +8,21 @@ export const api = axios.create({
     },
 });
 
-//Redireciona para /login sempre que a API retornar 401
+//Intercepta as chamadas que retornam 401, tentam refresh para tentar novamente a requisição 
 api.interceptors.response.use(
     (response) => response,
-    (error) => {
-        
-        if (error.response?.status === 401) {
-            window.dispatchEvent(new Event("unauthorized"));
+    async (error) => {
+        const originalRequest = error.config;
+
+        //cria _retry para verificar se ja o request ja foi tentado uma vez para evitar loops
+        if (error.response?.status === 401 && !originalRequest._retry) {
+            originalRequest._retry = true;
+
+            await api.post("/auth/refresh");
+            
+            return api(originalRequest);
         }
+
         return Promise.reject(error);
     },
 );
