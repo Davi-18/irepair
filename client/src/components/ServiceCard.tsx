@@ -7,8 +7,9 @@ import { updateServiceOrderById } from "../Services/serviceOrderService";
 interface ServiceCardProps extends ServiceOrder {
     isDeleteModeOn?: boolean;
     handleDeleteOrder?: (id: number) => void;
+    canUpdate:boolean;
 }
-const ServiceCard = ({ id, clientId, device, issue, status, createdAt, isDeleteModeOn, handleDeleteOrder }: ServiceCardProps) => {
+const ServiceCard = ({ id, clientId, device, issue, status, createdAt, isDeleteModeOn, handleDeleteOrder, canUpdate }: ServiceCardProps) => {
     const [client, setClient] = useState<Client>();
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
@@ -65,7 +66,7 @@ const ServiceCard = ({ id, clientId, device, issue, status, createdAt, isDeleteM
                 <p className="font-light text-lg ml-2 box-border p-0 ">{createdAt}</p>
                 {/* Coloca o staus tag dentro de uma div para alinha corretamente */}
                 <div className="ml-auto">
-                    <StatusTag status={status} setStatusCallback={handleUpdateStatus} />
+                    <StatusTag status={status} setStatusCallback={canUpdate ? handleUpdateStatus:undefined} />
                 </div>
             </header>
             <h3 className="text-base font-semibold">Modelo do Aparelho: </h3>

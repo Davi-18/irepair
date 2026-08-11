@@ -96,12 +96,14 @@ const DashboardPage = () => {
                 <ServiceCard
                     key={order.id}
                     {...order}
+                    canUpdate={false}
                 />
             )) :
                 serviceOrdersList.filter(order => order.status === filter).map((order) => (
                     <ServiceCard
                         key={order.id}
                         {...order}
+                        canUpdate={false}
                     />
                 ))}
         </div>

@@ -73,6 +73,7 @@ const ServiceOrdersPage = () => {
                     {...order}
                     isDeleteModeOn={isDeleteModeOn}
                     handleDeleteOrder={handleDeleteOrder}
+                    canUpdate={true}
                 />
             ))}
         </div>
