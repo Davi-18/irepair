@@ -10,6 +10,8 @@ O sistema, estruturado em forma de monorepo, conta com api que gerencia os dados
 
 Além do login os sitema conta com 3 páginas: Dashboard, que mostra o numero de ordens de serviço por status e cada OS permitindo filtragem; Clientes, que permite a adição, exclusão e visualização de clientes com suas informaçãoe de contato e Ordens de serviço, que permite a criação e deleção das OS existentes.
 
+Além das páginas acima, há a pagina de login, para a qual o usuario sem os tokens é direcionado, nele deve ser preenchido o email e senha, caso não haja cadastro há um link que leva a página de registro.
+
 As operações de atualização de status e deleção de OSs só podem ser realizadas em sua página propria, não sendo permitidas no dashboard, que deve ser usado somente para visualização.
 
 ### Tecnologias 
@@ -17,7 +19,7 @@ O client opera usando framework react, para gerenciar o virtual dom, para melhor
 
 Para navegar entre as páginas é usado o ReactRouter, e as requisições da api são feitas por meio de uma intância do axios com withCrendetials, para enviar os cookies de autenticação. É usado um inteceptor para pegar erros de 401 e tentar regerar o token se possível.
 
-Atualmente o front end não faz uso do /auth/register, sendo a conta registrada diretamente na api, além de não usar a rota de atualização de cliente e nem a query de filtro de status em service orders, mesmo tais funções existindo na api.
+Atualmente a api suporto filtro de status de service orders por meio de query ?status e Get /service-orders, também suporta atualização de dados de clientes, e ordens de serviço, contudo o front-end implementou somente atualização de status.
 
 ## Api
 

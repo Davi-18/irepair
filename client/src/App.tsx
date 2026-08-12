@@ -7,6 +7,7 @@ import ServiceOrdersPage from './components/ServiceOrdersPage';
 import ClientsPage from './components/ClientsPage';
 import Header from "./components/Header";
 import Login from './components/Login';
+import Register from './components/Register';
 
 
 const MainLayout = () => {
@@ -27,6 +28,7 @@ const App = () => {
                 <Routes>
                     <Route element={<MainLayout />}>
                         <Route path="/login" element={<Login />} />
+                        <Route path="/register" element={<Register />} />
                     </Route>
                     <Route element={<PrivateRoute />}>
                         <Route element={<MainLayout />}>
