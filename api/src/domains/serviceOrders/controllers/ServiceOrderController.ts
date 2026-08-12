@@ -46,7 +46,7 @@ class ServiceOrderController {
 
     getAll = async (req: Request, res: Response) => {
         try {
-            const filter = req.query.isCompleted as string;
+            const filter = req.query.status as string;
 
             const serviceOrderList =
                 await this.serviceOrderService.getAll(filter);
