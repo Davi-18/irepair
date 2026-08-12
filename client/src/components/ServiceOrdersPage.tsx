@@ -57,11 +57,12 @@ const ServiceOrdersPage = () => {
         <div className="flex">
             {/* Muda conteudo e hover quando o formulario esta aberto, para poder usar o botão para fecha-lo  */}
             <button className={` mx-4 my-2 text-3xl rounded-lg size-12 border-2 border-gray-700
-                ${!isAddingNewOrder ? "hover:border-sky-100" : "hover:border-red-700"} `}
+                ${!isAddingNewOrder ? "hover:border-sky-100" : "hover:border-red-700"}
+                transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl/50 `}
                 onClick={() => setIsAddingNewOrder(!isAddingNewOrder)}
             >{!isAddingNewOrder ? "+" : "\u{2715}"}</button>
             <button onClick={() => setDeleteMode(!isDeleteModeOn)} className=" text-xl size-12 m-2 mr-6 rounded-lg box-border items-center
-                 border-gray-700 border-2 hover:border-red-700 hover:border-2"
+                 border-gray-700 border-2 hover:border-red-700 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl/50"
             >{!isDeleteModeOn ? "🗑️" : "\u{2715}"}</button>
         </div>
 
