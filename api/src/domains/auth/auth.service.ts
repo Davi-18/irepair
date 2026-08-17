@@ -1,8 +1,8 @@
 // src/domains/auth/auth.service.ts
 import bcrypt from "bcrypt";
-import { prisma } from "../../config/prismaClient";
-import { generateToken, verifyToken } from "../../utils/token";
-import { httpError } from "../../utils/httpError"; // classe de erro customizada
+import { prisma } from "../../config/prismaClient.js";
+import { generateToken, verifyToken } from "../../utils/token.js";
+import { httpError } from "../../utils/httpError.js"; // classe de erro customizada
 
 const SALT_ROUNDS = 10;
 

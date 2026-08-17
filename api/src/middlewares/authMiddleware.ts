@@ -1,5 +1,5 @@
 import type { Request, Response, NextFunction } from "express";
-import { verifyToken } from "../utils/token";
+import { verifyToken } from "../utils/token.js";
 
 export function authMiddleware(
     req: Request,

@@ -1,6 +1,6 @@
 import { Router } from "express";
-import { ServiceOrderController } from "../controllers/ServiceOrderController";
-import { authMiddleware } from "../../../middlewares/authMiddleware";
+import { ServiceOrderController } from "../controllers/ServiceOrderController.js";
+import { authMiddleware } from "../../../middlewares/authMiddleware.js";
 
 const serviceOrderRoutes = Router();
 const serviceOrderController = new ServiceOrderController();

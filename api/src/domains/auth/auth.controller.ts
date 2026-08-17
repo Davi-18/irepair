@@ -1,6 +1,6 @@
-import { httpError } from "../../utils/httpError";
+import { httpError } from "../../utils/httpError.js";
 import type { Request, Response } from "express";
-import { AuthService } from "./auth.service";
+import { AuthService } from "./auth.service.js";
 import ms from "ms";
 const authService = new AuthService();
 
