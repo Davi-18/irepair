@@ -2,7 +2,7 @@
 
 O sistema busca permitir a criação e visualização de cards de serviço para uso de assistencias tecnicas. Desse modo o tecnico pode registrar o cliente, o modelo e o issue, visualizando cada OS como um card, podendo separar as concluidas, abertas e as que estão em trabalho atualmente. É adicionado clientes associados a cada OS contendo informações de contato e são mostradas em um dashboard. 
 
-Antes de usar o projeto, crie os .env preenchendo com os dados de .env.example de ambos client e api.
+Antes de usar o projeto, crie o .env preenchendo com os dados de .env.example na raiz do projeto, para executar basta executar `docker compose up`.
 
 ## Descrição do Funcionamento
 
@@ -20,6 +20,8 @@ O client opera usando framework react, para gerenciar o virtual dom, para melhor
 Para navegar entre as páginas é usado o ReactRouter, e as requisições da api são feitas por meio de uma intância do axios com withCrendetials, para enviar os cookies de autenticação. É usado um inteceptor para pegar erros de 401 e tentar regerar o token se possível.
 
 Atualmente a api suporto filtro de status de service orders por meio de query ?status e Get /service-orders, também suporta atualização de dados de clientes, e ordens de serviço, contudo o front-end implementou somente atualização de status.
+
+Para melhor confiabilidade e permitir facil configuração o sistema roda em produção em conteiners por meio do docker, que realiza a build e a conexão entre eles por meio do compose.
 
 ## Api
 
